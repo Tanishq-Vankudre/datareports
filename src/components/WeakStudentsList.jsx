@@ -1,18 +1,8 @@
 import React from 'react';
 import { AlertTriangle, TrendingDown } from 'lucide-react';
 
-const weakStudents = [
-    { name: 'Ayaan Khan', roll: '110', class: 'Class 5', section: 'A', subject: 'Maths', marks: 32 },
-    { name: 'Krishna Iyer', roll: '113', class: 'Class 5', section: 'B', subject: 'Science', marks: 28 },
-    { name: 'Rohan Verma', roll: '122', class: 'Class 6', section: 'A', subject: 'History', marks: 30 },
-    { name: 'Sneha Patel', roll: '109', class: 'Class 7', section: 'C', subject: 'English', marks: 34 },
-    { name: 'Arjun Das', roll: '131', class: 'Class 5', section: 'A', subject: 'Maths', marks: 25 },
-    { name: 'Ananya Gupta', roll: '210', class: 'Class 6', section: 'B', subject: 'Science', marks: 33 },
-    { name: 'Meera Rao', roll: '315', class: 'Class 7', section: 'A', subject: 'Maths', marks: 31 },
-];
-
-const WeakStudentsList = ({ selectedClass }) => {
-    const filteredStudents = weakStudents.filter(student => student.class === selectedClass);
+const WeakStudentsList = ({ selectedClass, studentsData = [] }) => {
+    const filteredStudents = studentsData.filter(student => student.class === selectedClass);
 
     return (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
@@ -39,7 +29,7 @@ const WeakStudentsList = ({ selectedClass }) => {
                     <tbody>
                         {filteredStudents.length > 0 ? (
                             filteredStudents.map((student, index) => (
-                                <tr key={index} className="border-b last:border-0 border-slate-50 hover:bg-slate-100 transition-colors">
+                                <tr key={student.id || index} className="border-b last:border-0 border-slate-50 hover:bg-slate-100 transition-colors">
                                     <td className="px-6 py-3">
                                         <div>
                                             <p className="font-bold text-slate-700 text-sm">{student.name}</p>

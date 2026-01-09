@@ -1,7 +1,7 @@
 import React from 'react';
-import { School, Calendar, ClipboardCheck, MapPin } from 'lucide-react';
+import { School, Calendar, ClipboardCheck, MapPin, Languages } from 'lucide-react';
 
-const Header = ({ schoolName, city, testName, testDate, date }) => {
+const Header = ({ schoolName, city, testName, testDate, date, medium }) => {
   return (
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
 
@@ -12,9 +12,17 @@ const Header = ({ schoolName, city, testName, testDate, date }) => {
         </div>
         <div>
           <h1 className="text-2xl font-bold text-slate-800 tracking-tight">{schoolName}</h1>
-          <div className="flex items-center gap-1 mt-0.5 text-slate-500">
-            <MapPin size={14} className="text-red-500" />
-            <span className="text-sm font-semibold">{city}</span>
+          <div className="flex items-center gap-3 mt-0.5">
+            <div className="flex items-center gap-1 text-slate-500">
+              <MapPin size={14} className="text-red-500" />
+              <span className="text-sm font-semibold">{city}</span>
+            </div>
+            {medium && (
+              <>
+                <div className="w-px h-4 bg-slate-300"></div>
+                <span className="text-sm font-semibold text-purple-600">{medium} Medium</span>
+              </>
+            )}
           </div>
           <div className="flex items-center gap-3 mt-3 bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-100 w-fit">
             <div className="flex items-center gap-2">
