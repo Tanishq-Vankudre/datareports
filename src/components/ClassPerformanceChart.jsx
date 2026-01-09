@@ -2,6 +2,9 @@ import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, LabelList } from 'recharts';
 
 const ClassPerformanceChart = ({ data }) => {
+    // Filter out classes with 0 students (pass + fail = 0)
+    const filteredData = data.filter(item => (item.pass + item.fail) > 0);
+
     return (
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[360px]">
             <h3 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4 border-l-4 border-indigo-500 pl-3">
@@ -10,7 +13,7 @@ const ClassPerformanceChart = ({ data }) => {
 
             <div className="flex-1 min-h-0 w-full relative">
                 <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                    <BarChart data={filteredData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                         <XAxis
                             dataKey="className"
                             fontSize={11}

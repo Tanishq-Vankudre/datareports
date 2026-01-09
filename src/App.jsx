@@ -15,7 +15,7 @@ import { useReactToPrint } from 'react-to-print';
 
 
 const App = () => {
-  const [selectedClass, setSelectedClass] = useState('Class 5');
+  const [selectedClass, setSelectedClass] = useState('Class 6');
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isStudentEditorOpen, setIsStudentEditorOpen] = useState(false);
   const componentRef = useRef();
@@ -50,39 +50,34 @@ const App = () => {
       { className: 'Class 5', pass: 89, fail: 11 },
       { className: 'Class 6', pass: 69, fail: 14 },
       { className: 'Class 7', pass: 65, fail: 10 },
+      { className: 'Class 8', pass: 0, fail: 0 },
+      { className: 'Class 9', pass: 0, fail: 0 },
+      { className: 'Class 10', pass: 0, fail: 0 },
     ],
     subjectPerformance: [
-      { name: 'Marathi', color: 'bg-orange-500', average: 22 },
-      { name: 'Mathematics', color: 'bg-emerald-500', average: 24 },
-      { name: 'Science', color: 'bg-blue-500', average: 21 },
-      { name: 'Social Science', color: 'bg-amber-500', average: 23 },
-      { name: 'History & Civics', color: 'bg-purple-500', average: 20 },
-      { name: 'Geography', color: 'bg-teal-500', average: 22 },
-      { name: 'Political Science', color: 'bg-rose-500', average: 19 },
+      { name: 'Marathi', color: 'bg-orange-500', average: 3.24 },
+      { name: 'Mathematics', color: 'bg-emerald-500', average: 4.32 },
+      { name: 'Science', color: 'bg-blue-500', average: 4.26 },
+      { name: 'Social Science', color: 'bg-amber-500', average: 4.42 },
     ]
   });
 
   // Leaderboard students data (managed as state)
   const [leaderboardStudents, setLeaderboardStudents] = useState([
-    { id: 1, rollNo: '101', name: 'Aarav Sharma', marks: 98, class: 'Class 5' },
-    { id: 2, rollNo: '105', name: 'Vivaan Gupta', marks: 95, class: 'Class 5' },
-    { id: 3, rollNo: '112', name: 'Aditya Kumar', marks: 92, class: 'Class 5' },
-    { id: 4, rollNo: '108', name: 'Vihaan Patel', marks: 89, class: 'Class 5' },
-    { id: 5, rollNo: '103', name: 'Arjun Singh', marks: 88, class: 'Class 5' },
-    { id: 6, rollNo: '201', name: 'Sai Reddy', marks: 96, class: 'Class 6' },
-    { id: 7, rollNo: '205', name: 'Rohan Das', marks: 91, class: 'Class 6' },
-    { id: 8, rollNo: '202', name: 'Ishaan Verma', marks: 89, class: 'Class 6' },
-    { id: 9, rollNo: '309', name: 'Reyansh Malhotra', marks: 94, class: 'Class 7' },
-    { id: 10, rollNo: '318', name: 'Dhruv Joshi', marks: 88, class: 'Class 7' },
+    { id: 1, rollNo: '69', name: 'SAMARTH RAJENDRA MASAYE', marks: 25, class: 'Class 6' },
+    { id: 2, rollNo: '75', name: 'YASH SUDESH PANCHAL', marks: 24, class: 'Class 6' },
+    { id: 3, rollNo: '62', name: 'ISHWARI RAMESH GURAV', marks: 24, class: 'Class 6' },
+    { id: 4, rollNo: '73', name: 'VARUN SANJAY SHIRKE', marks: 24, class: 'Class 6' },
+    { id: 5, rollNo: '43', name: 'AYAS YOGESH ONKAR', marks: 21, class: 'Class 6' },
+    { id: 6, rollNo: '58', name: 'DARSHAN KASHINATH DAIT', marks: 21, class: 'Class 6' },
+    { id: 7, rollNo: '42', name: 'AVISHKAR SANJAY NADE', marks: 20, class: 'Class 6' },
+    { id: 8, rollNo: '59', name: 'DURGESH NITIN LOLGE', marks: 20, class: 'Class 6' },
   ]);
 
   // Weak students data (managed as state)
   const [weakStudents, setWeakStudents] = useState([
-    { id: 1, name: 'Ayaan Khan', roll: '110', class: 'Class 5', section: 'A', subject: 'Maths', marks: 32 },
-    { id: 2, name: 'Krishna Iyer', roll: '113', class: 'Class 5', section: 'B', subject: 'Science', marks: 28 },
-    { id: 3, name: 'Rohan Verma', roll: '122', class: 'Class 6', section: 'A', subject: 'History', marks: 30 },
-    { id: 4, name: 'Sneha Patel', roll: '109', class: 'Class 7', section: 'C', subject: 'English', marks: 34 },
-    { id: 5, name: 'Arjun Das', roll: '131', class: 'Class 5', section: 'A', subject: 'Maths', marks: 25 },
+    { id: 1, name: 'VIRAJ RAJESH PALKAR', roll: '55', class: 'Class 6', marks: 5 },
+    { id: 2, name: 'RUDR PRAKASH KARANDE', roll: '67', class: 'Class 6', marks: 9 },
   ]);
 
   // Target the PrintReport component for printing
@@ -143,6 +138,9 @@ const App = () => {
           { className: 'Class 5', pass: 0, fail: 0 },
           { className: 'Class 6', pass: 0, fail: 0 },
           { className: 'Class 7', pass: 0, fail: 0 },
+          { className: 'Class 8', pass: 0, fail: 0 },
+          { className: 'Class 9', pass: 0, fail: 0 },
+          { className: 'Class 10', pass: 0, fail: 0 },
         ],
         subjectPerformance: [
           { name: 'Marathi', color: 'bg-orange-500', average: 0 },
@@ -282,6 +280,8 @@ const App = () => {
         ref={componentRef}
         data={data}
         selectedClass={selectedClass}
+        leaderboardStudents={leaderboardStudents}
+        weakStudents={weakStudents}
       />
 
     </div>

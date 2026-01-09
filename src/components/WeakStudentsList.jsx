@@ -21,7 +21,6 @@ const WeakStudentsList = ({ selectedClass, studentsData = [] }) => {
                     <thead>
                         <tr className="bg-slate-50 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100">
                             <th className="px-6 py-3 font-bold">Student</th>
-                            <th className="px-6 py-3 font-bold">Subject</th>
                             <th className="px-6 py-3 font-bold text-center">Marks</th>
                             <th className="px-6 py-3 font-bold text-center">Status</th>
                         </tr>
@@ -33,11 +32,8 @@ const WeakStudentsList = ({ selectedClass, studentsData = [] }) => {
                                     <td className="px-6 py-3">
                                         <div>
                                             <p className="font-bold text-slate-700 text-sm">{student.name}</p>
-                                            <p className="text-xs text-slate-400">{student.class} {student.section} • Roll {student.roll}</p>
+                                            <p className="text-xs text-slate-400">{student.class} • Roll {student.roll}</p>
                                         </div>
-                                    </td>
-                                    <td className="px-6 py-3 text-sm font-medium text-slate-600">
-                                        {student.subject}
                                     </td>
                                     <td className="px-6 py-3 text-center">
                                         <span className="font-bold text-rose-600">{student.marks}</span>
@@ -51,7 +47,7 @@ const WeakStudentsList = ({ selectedClass, studentsData = [] }) => {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="4" className="px-6 py-8 text-center text-slate-400 text-sm">
+                                <td colSpan="3" className="px-6 py-8 text-center text-slate-400 text-sm">
                                     No students require attention in this class. Good job!
                                 </td>
                             </tr>

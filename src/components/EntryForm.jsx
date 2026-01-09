@@ -32,6 +32,9 @@ const EntryForm = ({ isOpen, onClose, onSubmit, initialData }) => {
             { className: 'Class 5', pass: 0, fail: 0 },
             { className: 'Class 6', pass: 0, fail: 0 },
             { className: 'Class 7', pass: 0, fail: 0 },
+            { className: 'Class 8', pass: 0, fail: 0 },
+            { className: 'Class 9', pass: 0, fail: 0 },
+            { className: 'Class 10', pass: 0, fail: 0 },
         ]
     );
 

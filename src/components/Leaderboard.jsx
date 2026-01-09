@@ -6,7 +6,7 @@ const Leaderboard = ({ selectedClass, onClassChange, studentsData = [], totalQue
     // Filter students based on the selected class passed via props
     const filteredStudents = studentsData.filter(student => student.class === selectedClass);
 
-    const sortedStudents = [...filteredStudents].sort((a, b) => Number(b.marks) - Number(a.marks)).slice(0, 10);
+    const sortedStudents = [...filteredStudents].sort((a, b) => Number(b.marks) - Number(a.marks)).slice(0, 8);
 
     // Calculate passing threshold (35% of total)
     const passingMarks = Math.ceil(parseInt(totalQuestions) * 0.35);
@@ -26,7 +26,7 @@ const Leaderboard = ({ selectedClass, onClassChange, studentsData = [], totalQue
                 <div>
                     <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 uppercase tracking-wide">
                         <Trophy size={20} className="text-indigo-500" />
-                        Class Top 10
+                        Class Top 8
                     </h3>
                     <p className="text-sm text-slate-400 mt-1 font-medium">Highest performing students this test</p>
                 </div>
@@ -45,6 +45,9 @@ const Leaderboard = ({ selectedClass, onClassChange, studentsData = [], totalQue
                             <option value="Class 5">Class 5</option>
                             <option value="Class 6">Class 6</option>
                             <option value="Class 7">Class 7</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 10">Class 10</option>
                         </select>
                         <ChevronDown size={16} className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 pointer-events-none" />
                     </div>
