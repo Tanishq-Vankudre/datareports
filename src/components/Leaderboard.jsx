@@ -70,7 +70,7 @@ const Leaderboard = ({ selectedClass, onClassChange }) => {
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="bg-slate-50/50 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100">
+                        <tr className="bg-slate-50 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100">
                             <th className="px-8 py-4 font-bold w-24">Rank</th>
                             <th className="px-6 py-4 font-semibold">Student</th>
                             <th className="px-6 py-4 font-semibold">Roll No</th>
@@ -86,7 +86,7 @@ const Leaderboard = ({ selectedClass, onClassChange }) => {
                             const isFail = student.result === 'Fail';
 
                             return (
-                                <tr key={index} className={`group hover:bg-slate-50/80 transition-colors border-b last:border-0 border-slate-50 ${isTop3 ? 'bg-indigo-50/10' : ''}`}>
+                                <tr key={index} className={`group hover:bg-slate-50 transition-colors border-b last:border-0 border-slate-50 ${isTop3 ? 'bg-indigo-50' : ''}`}>
                                     <td className="px-8 py-4">
                                         {getRankBadge(rank)}
                                     </td>

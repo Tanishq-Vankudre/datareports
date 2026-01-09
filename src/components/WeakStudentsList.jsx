@@ -29,7 +29,7 @@ const WeakStudentsList = ({ selectedClass }) => {
             <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="bg-slate-50/50 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100">
+                        <tr className="bg-slate-50 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100">
                             <th className="px-6 py-3 font-bold">Student</th>
                             <th className="px-6 py-3 font-bold">Subject</th>
                             <th className="px-6 py-3 font-bold text-center">Marks</th>
@@ -39,7 +39,7 @@ const WeakStudentsList = ({ selectedClass }) => {
                     <tbody>
                         {filteredStudents.length > 0 ? (
                             filteredStudents.map((student, index) => (
-                                <tr key={index} className="border-b last:border-0 border-slate-50 hover:bg-slate-50/50 transition-colors">
+                                <tr key={index} className="border-b last:border-0 border-slate-50 hover:bg-slate-100 transition-colors">
                                     <td className="px-6 py-3">
                                         <div>
                                             <p className="font-bold text-slate-700 text-sm">{student.name}</p>
