@@ -1,0 +1,48 @@
+/* src/App.css */
+
+.dashboard-container {
+  width: 100%;
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+    size: landscape;
+    /* Dashboard often looks better in landscape, or use standard 'auto' */
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide UI elements */
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Remove shadows for print to look cleaner on paper */
+  .card,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+    border: 1px solid #eee !important;
+  }
+
+  .dashboard-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Avoid page breaks inside charts/cards */
+  .card,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
