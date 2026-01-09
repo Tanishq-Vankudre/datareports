@@ -10,7 +10,7 @@ import SubjectPerformance from './components/SubjectPerformance';
 import PrintReport from './components/PrintReport';
 import EntryForm from './components/EntryForm';
 import StudentEditor from './components/StudentEditor';
-import { Download, Edit3, Users } from 'lucide-react';
+import { Download, Edit3, Users, Trash2 } from 'lucide-react';
 import { useReactToPrint } from 'react-to-print';
 
 
@@ -111,6 +111,54 @@ const App = () => {
     }));
   };
 
+  // Clear all data
+  const handleClearAll = () => {
+    if (window.confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+      setData({
+        schoolName: "",
+        city: "",
+        medium: "Marathi",
+        testName: "Composite Test",
+        testDate: "",
+        date: "2025 - 2026",
+        stats: {
+          total: 0,
+          pass: 0,
+          fail: 0,
+          duration: "45 min",
+          questions: "30"
+        },
+        distribution: [
+          { range: '0-34', count: 0 },
+          { range: '35-50', count: 0 },
+          { range: '51-65', count: 0 },
+          { range: '66-80', count: 0 },
+          { range: '81-100', count: 0 },
+        ],
+        classPerformance: [
+          { className: 'Class 1', pass: 0, fail: 0 },
+          { className: 'Class 2', pass: 0, fail: 0 },
+          { className: 'Class 3', pass: 0, fail: 0 },
+          { className: 'Class 4', pass: 0, fail: 0 },
+          { className: 'Class 5', pass: 0, fail: 0 },
+          { className: 'Class 6', pass: 0, fail: 0 },
+          { className: 'Class 7', pass: 0, fail: 0 },
+        ],
+        subjectPerformance: [
+          { name: 'Marathi', color: 'bg-orange-500', average: 0 },
+          { name: 'Mathematics', color: 'bg-emerald-500', average: 0 },
+          { name: 'Science', color: 'bg-blue-500', average: 0 },
+          { name: 'Social Science', color: 'bg-amber-500', average: 0 },
+          { name: 'History & Civics', color: 'bg-purple-500', average: 0 },
+          { name: 'Geography', color: 'bg-teal-500', average: 0 },
+          { name: 'Political Science', color: 'bg-rose-500', average: 0 },
+        ]
+      });
+      setLeaderboardStudents([]);
+      setWeakStudents([]);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans relative">
 
@@ -134,6 +182,14 @@ const App = () => {
 
       {/* Floating Buttons */}
       <div className="fixed bottom-8 right-8 z-50 flex flex-col gap-3 no-print">
+        {/* Clear All Button */}
+        <button
+          onClick={handleClearAll}
+          className="bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition-all hover:scale-105"
+        >
+          <Trash2 size={20} />
+          Clear All
+        </button>
         {/* Edit Students Button */}
         <button
           onClick={() => setIsStudentEditorOpen(true)}
