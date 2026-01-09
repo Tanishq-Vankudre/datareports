@@ -16,13 +16,13 @@ const Header = ({ schoolName, city, testName, testDate, date }) => {
             <MapPin size={14} className="text-red-500" />
             <span className="text-sm font-semibold">{city}</span>
           </div>
-          <div className="flex items-center gap-4 mt-1">
-            <div className="flex items-center gap-2 text-slate-500 font-medium">
-              <ClipboardCheck size={16} />
-              <span className="text-xs uppercase tracking-wide">{testName}</span>
+          <div className="flex items-center gap-3 mt-3 bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-100 w-fit">
+            <div className="flex items-center gap-2">
+              <ClipboardCheck size={18} className="text-indigo-900" />
+              <span className="text-sm font-bold text-indigo-900 uppercase tracking-wide">{testName}</span>
             </div>
-            <div className="w-1 h-1 bg-slate-300 rounded-full"></div>
-            <span className="text-xs font-bold text-slate-500">{testDate}</span>
+            <div className="w-px h-4 bg-indigo-300"></div>
+            <span className="text-sm font-bold text-indigo-700">{testDate}</span>
           </div>
         </div>
       </div>

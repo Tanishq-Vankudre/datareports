@@ -3,6 +3,8 @@ import Header from './components/Header';
 import KPICards from './components/KPICards';
 import PassFailChart from './components/PassFailChart';
 import MarksDistributionChart from './components/MarksDistributionChart';
+import ClassPerformanceChart from './components/ClassPerformanceChart';
+import Leaderboard from './components/Leaderboard';
 
 
 const App = () => {
@@ -26,6 +28,15 @@ const App = () => {
       { range: '51-65', count: 183 },
       { range: '66-80', count: 132 },
       { range: '81-100', count: 51 },
+    ],
+    classPerformance: [
+      { className: 'Class 1', pass: 67, fail: 13 },
+      { className: 'Class 2', pass: 76, fail: 7 },
+      { className: 'Class 3', pass: 72, fail: 11 },
+      { className: 'Class 4', pass: 130, fail: 15 },
+      { className: 'Class 5', pass: 89, fail: 11 },
+      { className: 'Class 6', pass: 69, fail: 14 },
+      { className: 'Class 7', pass: 65, fail: 10 },
     ]
   };
 
@@ -54,6 +65,14 @@ const App = () => {
           <MarksDistributionChart data={data.distribution} />
 
 
+          {/* Chart 3: Class Wise Performance */}
+          <ClassPerformanceChart data={data.classPerformance} />
+
+        </div>
+
+        {/* Step 4: Leaderboard */}
+        <div className="mt-8">
+          <Leaderboard />
         </div>
 
       </div>

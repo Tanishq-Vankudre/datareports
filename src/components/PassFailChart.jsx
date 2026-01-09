@@ -12,12 +12,12 @@ const PassFailChart = ({ passCount, failCount }) => {
     const passPercent = ((passCount / total) * 100).toFixed(1);
 
     return (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center justify-center p-3 font-sans text-slate-900 font-bold">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center justify-center font-sans text-slate-900 font-bold h-[360px]">
             <h3 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4 w-full text-left border-l-4 border-emerald-500 pl-3">
                 Pass vs Fail Ratio
             </h3>
 
-            <div className="w-full h-[250px] relative">
+            <div className="w-full flex-1 min-h-0 relative">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie

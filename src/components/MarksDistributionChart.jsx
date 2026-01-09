@@ -15,7 +15,7 @@ const MarksDistributionChart = ({ data }) => {
     };
 
     return (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[300px]">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[360px]">
             <h3 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4 border-l-4 border-blue-500 pl-3">
                 Marks Distribution
             </h3>

@@ -18,36 +18,37 @@ const studentsData = [
 ];
 
 const Leaderboard = () => {
-    const sortedStudents = [...studentsData].sort((a, b) => b.marks - a.marks);
+    const sortedStudents = [...studentsData].sort((a, b) => b.marks - a.marks).slice(0, 10);
 
     const getRankBadge = (rank) => {
-        if (rank === 1) return <div className="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center"><Trophy size={16} className="text-yellow-600" /></div>;
-        if (rank === 2) return <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"><Medal size={16} className="text-gray-500" /></div>;
-        if (rank === 3) return <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center"><Medal size={16} className="text-orange-600" /></div>;
-        return <span className="text-slate-400 font-semibold text-sm">#{rank}</span>;
+        if (rank === 1) return <div className="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center border border-yellow-200 shadow-sm"><Trophy size={14} className="text-yellow-600" /></div>;
+        if (rank === 2) return <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200 shadow-sm"><Medal size={14} className="text-slate-500" /></div>;
+        if (rank === 3) return <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center border border-orange-200 shadow-sm"><Medal size={14} className="text-orange-600" /></div>;
+        return <span className="text-slate-500 font-bold text-sm w-8 text-center flex justify-center">#{rank}</span>;
     };
 
     const getInitials = (name) => name.split(' ').map(n => n[0]).join('').substring(0, 2);
 
     return (
-        <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] border border-[var(--border-subtle)] overflow-hidden mb-12">
-            <div className="px-8 py-6 border-b border-[var(--border-subtle)] flex justify-between items-center bg-white">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+            <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-white">
                 <div>
-                    <h3 className="text-xl font-bold text-[var(--text-main)] flex items-center gap-2">
-                        Class Leaderboard
+                    <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 uppercase tracking-wide">
+                        <Trophy size={20} className="text-indigo-500" />
+                        Class Top 10
                     </h3>
-                    <p className="text-sm text-[var(--text-muted)] mt-1">Top performing students for this academic session</p>
+                    <p className="text-sm text-slate-400 mt-1 font-medium">Highest performing students this semester</p>
                 </div>
-                <div className="bg-slate-50 px-3 py-1 rounded-md text-xs font-semibold text-slate-500 border border-slate-100">
-                    {sortedStudents.length} Students
+                <div className="bg-indigo-50 px-4 py-1.5 rounded-full text-xs font-bold text-indigo-600 border border-indigo-100">
+                    Top {sortedStudents.length} Students
                 </div>
             </div>
 
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="bg-slate-50/50 text-[var(--text-muted)] uppercase text-xs tracking-wider border-b border-slate-100">
-                            <th className="px-8 py-4 font-semibold w-24">Rank</th>
+                        <tr className="bg-slate-50/50 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100">
+                            <th className="px-8 py-4 font-bold w-24">Rank</th>
                             <th className="px-6 py-4 font-semibold">Student</th>
                             <th className="px-6 py-4 font-semibold">Roll No</th>
                             <th className="px-6 py-4 font-semibold text-right">Marks</th>
