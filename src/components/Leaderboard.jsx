@@ -1,24 +1,31 @@
 import React from 'react';
-import { Medal, Trophy, TrendingDown, TrendingUp } from 'lucide-react';
+import { Medal, Trophy, TrendingDown, TrendingUp, ChevronDown } from 'lucide-react';
 
 const studentsData = [
-    { rollNo: '101', name: 'Aarav Sharma', marks: 98, result: 'Pass' },
-    { rollNo: '105', name: 'Vivaan Gupta', marks: 95, result: 'Pass' },
-    { rollNo: '112', name: 'Aditya Kumar', marks: 92, result: 'Pass' },
-    { rollNo: '108', name: 'Vihaan Patel', marks: 89, result: 'Pass' },
-    { rollNo: '103', name: 'Arjun Singh', marks: 88, result: 'Pass' },
-    { rollNo: '115', name: 'Sai Reddy', marks: 85, result: 'Pass' },
-    { rollNo: '120', name: 'Rohan Das', marks: 78, result: 'Pass' },
-    { rollNo: '102', name: 'Ishaan Verma', marks: 76, result: 'Pass' },
-    { rollNo: '109', name: 'Reyansh Malhotra', marks: 65, result: 'Pass' },
-    { rollNo: '118', name: 'Dhruv Joshi', marks: 54, result: 'Pass' },
-    { rollNo: '104', name: 'Kabir Mehta', marks: 45, result: 'Pass' },
-    { rollNo: '110', name: 'Ayaan Khan', marks: 32, result: 'Fail' },
-    { rollNo: '113', name: 'Krishna Iyer', marks: 28, result: 'Fail' },
+    { rollNo: '101', name: 'Aarav Sharma', marks: 98, result: 'Pass', class: 'Class 5' },
+    { rollNo: '105', name: 'Vivaan Gupta', marks: 95, result: 'Pass', class: 'Class 5' },
+    { rollNo: '112', name: 'Aditya Kumar', marks: 92, result: 'Pass', class: 'Class 5' },
+    { rollNo: '108', name: 'Vihaan Patel', marks: 89, result: 'Pass', class: 'Class 5' },
+    { rollNo: '103', name: 'Arjun Singh', marks: 88, result: 'Pass', class: 'Class 5' },
+    { rollNo: '201', name: 'Sai Reddy', marks: 96, result: 'Pass', class: 'Class 6' },
+    { rollNo: '205', name: 'Rohan Das', marks: 91, result: 'Pass', class: 'Class 6' },
+    { rollNo: '202', name: 'Ishaan Verma', marks: 89, result: 'Pass', class: 'Class 6' },
+    { rollNo: '309', name: 'Reyansh Malhotra', marks: 94, result: 'Pass', class: 'Class 7' },
+    { rollNo: '318', name: 'Dhruv Joshi', marks: 88, result: 'Pass', class: 'Class 7' },
+    { rollNo: '104', name: 'Kabir Mehta', marks: 45, result: 'Pass', class: 'Class 5' },
+    { rollNo: '110', name: 'Ayaan Khan', marks: 32, result: 'Fail', class: 'Class 5' },
+    { rollNo: '113', name: 'Krishna Iyer', marks: 28, result: 'Fail', class: 'Class 5' },
+    // Adding more mock data for other classes to make filtering meaningful
+    { rollNo: '210', name: 'Ananya Gupta', marks: 99, result: 'Pass', class: 'Class 6' },
+    { rollNo: '315', name: 'Meera Rao', marks: 97, result: 'Pass', class: 'Class 7' },
 ];
 
-const Leaderboard = () => {
-    const sortedStudents = [...studentsData].sort((a, b) => b.marks - a.marks).slice(0, 10);
+const Leaderboard = ({ selectedClass, onClassChange }) => {
+
+    // Filter students based on the selected class passed via props
+    const filteredStudents = studentsData.filter(student => student.class === selectedClass);
+
+    const sortedStudents = [...filteredStudents].sort((a, b) => b.marks - a.marks).slice(0, 10);
 
     const getRankBadge = (rank) => {
         if (rank === 1) return <div className="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center border border-yellow-200 shadow-sm"><Trophy size={14} className="text-yellow-600" /></div>;
@@ -30,17 +37,33 @@ const Leaderboard = () => {
     const getInitials = (name) => name.split(' ').map(n => n[0]).join('').substring(0, 2);
 
     return (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-12">
-            <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-white">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-full">
+            <div className="px-8 py-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white">
                 <div>
                     <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 uppercase tracking-wide">
                         <Trophy size={20} className="text-indigo-500" />
                         Class Top 10
                     </h3>
-                    <p className="text-sm text-slate-400 mt-1 font-medium">Highest performing students this semester</p>
+                    <p className="text-sm text-slate-400 mt-1 font-medium">Highest performing students this test</p>
                 </div>
-                <div className="bg-indigo-50 px-4 py-1.5 rounded-full text-xs font-bold text-indigo-600 border border-indigo-100">
-                    Top {sortedStudents.length} Students
+
+                <div className="flex items-center gap-3">
+                    <div className="relative">
+                        <select
+                            value={selectedClass}
+                            onChange={(e) => onClassChange(e.target.value)}
+                            className="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-sm font-bold py-2 pl-4 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent cursor-pointer"
+                        >
+                            <option value="Class 5">Class 5</option>
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                        </select>
+                        <ChevronDown size={16} className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 pointer-events-none" />
+                    </div>
+
+                    <div className="bg-indigo-50 px-4 py-2 rounded-lg text-xs font-bold text-indigo-600 border border-indigo-100 text-center whitespace-nowrap">
+                        Top {sortedStudents.length}
+                    </div>
                 </div>
             </div>
 

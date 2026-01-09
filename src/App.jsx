@@ -5,9 +5,12 @@ import PassFailChart from './components/PassFailChart';
 import MarksDistributionChart from './components/MarksDistributionChart';
 import ClassPerformanceChart from './components/ClassPerformanceChart';
 import Leaderboard from './components/Leaderboard';
+import WeakStudentsList from './components/WeakStudentsList';
+import SubjectPerformance from './components/SubjectPerformance';
 
 
 const App = () => {
+  const [selectedClass, setSelectedClass] = React.useState('Class 5');
   // Real Data Snapshot based on user input
   const data = {
     schoolName: "Nehru Nagar Vidya Mandir MSB",
@@ -70,9 +73,18 @@ const App = () => {
 
         </div>
 
-        {/* Step 4: Leaderboard */}
-        <div className="mt-8">
-          <Leaderboard />
+
+
+        {/* Step 4: Leaderboard & Insights */}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <Leaderboard
+            selectedClass={selectedClass}
+            onClassChange={setSelectedClass}
+          />
+          <div className="flex flex-col gap-6">
+            <WeakStudentsList selectedClass={selectedClass} />
+            <SubjectPerformance selectedClass={selectedClass} />
+          </div>
         </div>
 
       </div>
